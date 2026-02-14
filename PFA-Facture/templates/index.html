@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Invoice Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <h1>Invoice<span>AI</span></h1>
+            </div>
+            <p>Extract data from invoices instantly using local LLM power.</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept=".pdf, .png, .jpg, .jpeg" hidden>
+                <div class="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop your invoice here</h3>
+                    <p>or files supported: PDF, PNG, JPG</p>
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                </div>
+            </div>
+
+            <div id="loading-overlay" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing document...</p>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <button class="btn-secondary" id="download-btn"><i class="fa-solid fa-download"></i> Download JSON</button>
+                </div>
+                <div class="result-container">
+                    <div class="preview-box">
+                        <h3>Original Text Preview</h3>
+                        <pre id="text-preview"></pre>
+                    </div>
+                    <div class="json-box">
+                        <h3>Structured Data</h3>
+                        <pre id="json-output"></pre>
+                    </div>
+                </div>
+                <button class="btn-text" id="reset-btn">Analyze Another File</button>
+            </div>
+        </main>
+
+        <footer>
+            <p></p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
